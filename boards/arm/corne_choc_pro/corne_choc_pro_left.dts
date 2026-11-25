@@ -34,6 +34,8 @@
             , <&gpio0  3 GPIO_ACTIVE_HIGH>
             , <&gpio0 13 GPIO_ACTIVE_HIGH>
         ;
+        debounce-press-ms = <5>;
+        debounce-release-ms = <20>;
         wakeup-source;
     };
 
