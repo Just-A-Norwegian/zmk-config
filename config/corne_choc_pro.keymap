@@ -121,6 +121,29 @@ ZMK_MACRO(euro,
         , <&macro_release &kp LALT>;
 )
 
+/* Æ Ø Å on ENG-US / Colemak via the Compose key (Menu). Linux: set Compose key = Menu (e.g. setxkbmap -option compose:menu). */
+#define COMPOSE &kp K_APP
+ZMK_MACRO(us_ae,  bindings = <COMPOSE &kp A &kp E>;)
+ZMK_MACRO(us_aa,  bindings = <COMPOSE &kp A &kp A>;)
+ZMK_MACRO(us_oe,  bindings = <COMPOSE &kp SLASH &kp O>;)
+ZMK_MACRO(us_AE,  bindings = <COMPOSE &kp LS(A) &kp LS(E)>;)
+ZMK_MACRO(us_AA,  bindings = <COMPOSE &kp LS(A) &kp LS(A)>;)
+ZMK_MACRO(us_OE,  bindings = <COMPOSE &kp SLASH &kp LS(O)>;)
+/* Host-Colemak overlay: letter keycodes are physical (QWERTY) positions; e = K, o = SEMI */
+ZMK_MACRO(cmk_ae, bindings = <COMPOSE &kp A &kp K>;)
+ZMK_MACRO(cmk_oe, bindings = <COMPOSE &kp SLASH &kp SEMI>;)
+ZMK_MACRO(cmk_AE, bindings = <COMPOSE &kp LS(A) &kp LS(K)>;)
+ZMK_MACRO(cmk_OE, bindings = <COMPOSE &kp SLASH &kp LS(SEMI)>;)
+
+ZMK_MOD_MORPH(us_ae_mr,  bindings = <&us_ae>,  <&us_AE>;  mods = <(MOD_LSFT|MOD_RSFT)>;)
+ZMK_MOD_MORPH(us_aa_mr,  bindings = <&us_aa>,  <&us_AA>;  mods = <(MOD_LSFT|MOD_RSFT)>;)
+ZMK_MOD_MORPH(us_oe_mr,  bindings = <&us_oe>,  <&us_OE>;  mods = <(MOD_LSFT|MOD_RSFT)>;)
+ZMK_MOD_MORPH(cmk_ae_mr, bindings = <&cmk_ae>, <&cmk_AE>; mods = <(MOD_LSFT|MOD_RSFT)>;)
+ZMK_MOD_MORPH(cmk_oe_mr, bindings = <&cmk_oe>, <&cmk_OE>; mods = <(MOD_LSFT|MOD_RSFT)>;)
+ZMK_MOD_MORPH(nb_ae_mr,  bindings = <&kp NB_AE>,      <&kp LS(NB_AE)>;      mods = <(MOD_LSFT|MOD_RSFT)>;)
+ZMK_MOD_MORPH(nb_aa_mr,  bindings = <&kp NB_A_RING>,  <&kp LS(NB_A_RING)>;  mods = <(MOD_LSFT|MOD_RSFT)>;)
+ZMK_MOD_MORPH(nb_oe_mr,  bindings = <&kp NB_O_SLASH>, <&kp LS(NB_O_SLASH)>; mods = <(MOD_LSFT|MOD_RSFT)>;)
+
 /* Layout switch macros — &to 0 clears all overlays, then &tog N activates the desired overlay */
 ZMK_MACRO(sw_eng_us, bindings = <&to 0>;)
 ZMK_MACRO(sw_nb,      bindings = <&to 0 &tog 1>;)
@@ -233,7 +256,7 @@ ZMK_MOD_MORPH(dllr_mr,
             //├─────────────┼─────────────┼─────────────┼─────────────┬─────────────┼─────────────┤         ├─────────────┬─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
                 &kp LGUI      ___           ___           ___           ___           ___                     ___           ___           &nb_comma_mr  &nb_dot_mr    &nb_qmark_mr  &kp RGUI
             //╰─────────────┼─────────────┴─────────────┼─────────────┬─────────────┼─────────────┤         ├─────────────┬─────────────┼─────────────┼─────────────┴───────────────────────────╯
-                                                          ___           ___           ___                     &system_enter 6 RET    ___           ___
+                                                          ___           ___           ___                     &system_enter 6 RET    &tlt_bspc 14 0 ___
             //                                          ╰─────────────┴─────────────┴─────────────╯         ╰─────────────┴─────────────┴─────────────╯
             >;
         };
@@ -254,7 +277,7 @@ ZMK_MOD_MORPH(dllr_mr,
                 &kp LGUI      &kp Z         &kp X         &kp C         &kp V         &kp B                   &kp N         &kp M         &cmk_comma_mr &cmk_dot_mr   &cmk_qmark_mr &kp RGUI
             //╰─────────────┼─────────────┴─────────────┼─────────────┬─────────────┼─────────────┤         ├─────────────┬─────────────┼─────────────┼─────────────┴───────────────────────────╯
             //                                            (transparent except NAV thumb — Colemak host shortcuts)
-                                                          ___           &tlt 13 SPACE ___                     ___           ___           ___
+                                                          ___           &tlt 13 SPACE ___                     ___           &tlt_bspc 15 0 ___
             //                                          ╰─────────────┴─────────────┴─────────────╯         ╰─────────────┴─────────────┴─────────────╯
             >;
         };
@@ -327,11 +350,11 @@ ZMK_MOD_MORPH(dllr_mr,
             display-name = "NUMBER";
             bindings = <
             //╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮         ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮
-                XXX           XXX           &kp N7        &kp N8        &kp N9        XXX           XXX XXX   XXX           XXX           XXX           XXX           XXX           XXX   
+                XXX           XXX           &kp N7        &kp N8        &kp N9        &us_oe_mr     XXX XXX   XXX           XXX           XXX           XXX           XXX           XXX   
             //├─────────────┼─────────────┼─────────────┼─────────────┬─────────────┼─────────────┤         ├─────────────┬─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
-                XXX           &kp N0        &kp N4        &kp N5        &kp N6        XXX           XXX XXX   XXX           &kp RSHFT     &kp RCTRL     &kp RALT      &kp RGUI      XXX   
+                XXX           &kp N0        &kp N4        &kp N5        &kp N6        &us_aa_mr     XXX XXX   XXX           &kp RSHFT     &kp RCTRL     &kp RALT      &kp RGUI      XXX   
             //├─────────────┼─────────────┼─────────────┼─────────────┬─────────────┼─────────────┤         ├─────────────┬─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
-                XXX           XXX           &kp N1        &kp N2        &kp N3        XXX                     XXX           XXX           XXX           XXX           XXX           XXX   
+                XXX           XXX           &kp N1        &kp N2        &kp N3        &us_ae_mr               XXX           XXX           XXX           XXX           XXX           XXX   
             //╰─────────────┼─────────────┴─────────────┼─────────────┬─────────────┼─────────────┤         ├─────────────┬─────────────┼─────────────┼─────────────┴───────────────────────────╯
                                                           ___           ___           ___                     ___           ___           ___   
             //                                          ╰─────────────┴─────────────┴─────────────╯         ╰─────────────┴─────────────┴─────────────╯
@@ -412,6 +435,36 @@ ZMK_MOD_MORPH(dllr_mr,
                 XXX           &kp LGUI      &kp LALT      &kp LCTRL     &kp LSHFT     &kp LA(TAB)   XXX XXX   &kp PG_DN     NAV_LEFT      NAV_DOWN      NAV_RIGHT     &kp RET       XXX
                 XXX           &kp LC(Z)     &kp LC(X)     &kp LC(C)     &kp LC(V)     &kp LC(O)               &kp INS       XXX           XXX           XXX           XXX           XXX
                                                           ___           ___           ___                     ___           ___           ___
+            >;
+        };
+
+        nb_number_layer {
+            display-name = "NUM NB";
+            bindings = <
+            //╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮         ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮
+                XXX           XXX           &kp N7        &kp N8        &kp N9        &nb_oe_mr     XXX XXX   XXX           XXX           XXX           XXX           XXX           XXX   
+            //├─────────────┼─────────────┼─────────────┼─────────────┬─────────────┼─────────────┤         ├─────────────┬─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
+                XXX           &kp N0        &kp N4        &kp N5        &kp N6        &nb_aa_mr     XXX XXX   XXX           &kp RSHFT     &kp RCTRL     &kp RALT      &kp RGUI      XXX   
+            //├─────────────┼─────────────┼─────────────┼─────────────┬─────────────┼─────────────┤         ├─────────────┬─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
+                XXX           XXX           &kp N1        &kp N2        &kp N3        &nb_ae_mr               XXX           XXX           XXX           XXX           XXX           XXX   
+            //╰─────────────┼─────────────┴─────────────┼─────────────┬─────────────┼─────────────┤         ├─────────────┬─────────────┼─────────────┼─────────────┴───────────────────────────╯
+                                                          ___           ___           ___                     ___           ___           ___   
+            //                                          ╰─────────────┴─────────────┴─────────────╯         ╰─────────────┴─────────────┴─────────────╯
+            >;
+        };
+
+        cmk_number_layer {
+            display-name = "NUM CMK";
+            bindings = <
+            //╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮         ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮
+                XXX           XXX           &kp N7        &kp N8        &kp N9        &cmk_oe_mr    XXX XXX   XXX           XXX           XXX           XXX           XXX           XXX   
+            //├─────────────┼─────────────┼─────────────┼─────────────┬─────────────┼─────────────┤         ├─────────────┬─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
+                XXX           &kp N0        &kp N4        &kp N5        &kp N6        &us_aa_mr     XXX XXX   XXX           &kp RSHFT     &kp RCTRL     &kp RALT      &kp RGUI      XXX   
+            //├─────────────┼─────────────┼─────────────┼─────────────┬─────────────┼─────────────┤         ├─────────────┬─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
+                XXX           XXX           &kp N1        &kp N2        &kp N3        &cmk_ae_mr              XXX           XXX           XXX           XXX           XXX           XXX   
+            //╰─────────────┼─────────────┴─────────────┼─────────────┬─────────────┼─────────────┤         ├─────────────┬─────────────┼─────────────┼─────────────┴───────────────────────────╯
+                                                          ___           ___           ___                     ___           ___           ___   
+            //                                          ╰─────────────┴─────────────┴─────────────╯         ╰─────────────┴─────────────┴─────────────╯
             >;
         };
     };
