@@ -201,25 +201,9 @@ ZMK_MOD_MORPH(dllr_mr,
 
         combo_esc  { timeout-ms = <50>; require-prior-idle-ms = <150>; key-positions = <1 2>;   bindings = <&kp ESC>; };
 
-        combo_rbkt    { timeout-ms = <50>; require-prior-idle-ms = <150>; key-positions = <2 3>;   bindings = <&kp RBKT>;    layers = <0 2>; };
-        combo_lbkt    { timeout-ms = <50>; require-prior-idle-ms = <150>; key-positions = <3 4>;   bindings = <&kp LBKT>;    layers = <0 2>; };
-        combo_nb_rbkt { timeout-ms = <50>; require-prior-idle-ms = <150>; key-positions = <2 3>;   bindings = <&kp NB_RBKT>; layers = <1>; };
-        combo_nb_lbkt { timeout-ms = <50>; require-prior-idle-ms = <150>; key-positions = <3 4>;   bindings = <&kp NB_LBKT>; layers = <1>; };
         
-        combo_rbrc    { timeout-ms = <50>; require-prior-idle-ms = <150>; key-positions = <30 31>; bindings = <&kp RBRC>;    layers = <0 2>; };
-        combo_lbrc    { timeout-ms = <50>; require-prior-idle-ms = <150>; key-positions = <31 32>; bindings = <&kp LBRC>;    layers = <0 2>; };
-        combo_nb_rbrc { timeout-ms = <50>; require-prior-idle-ms = <150>; key-positions = <30 31>; bindings = <&kp NB_RBRC>; layers = <1>; };
-        combo_nb_lbrc { timeout-ms = <50>; require-prior-idle-ms = <150>; key-positions = <31 32>; bindings = <&kp NB_LBRC>; layers = <1>; };
         
-        combo_lpar    { timeout-ms = <50>; require-prior-idle-ms = <150>; key-positions = <9 10>;  bindings = <&kp LPAR>;    layers = <0 2>; };
-        combo_rpar    { timeout-ms = <50>; require-prior-idle-ms = <150>; key-positions = <10 11>; bindings = <&kp RPAR>;    layers = <0 2>; };
-        combo_nb_lpar { timeout-ms = <50>; require-prior-idle-ms = <150>; key-positions = <9 10>;  bindings = <&kp NB_LPAR>; layers = <1>; };
-        combo_nb_rpar { timeout-ms = <50>; require-prior-idle-ms = <150>; key-positions = <10 11>; bindings = <&kp NB_RPAR>; layers = <1>; };
         
-        combo_lt      { timeout-ms = <50>; require-prior-idle-ms = <150>; key-positions = <35 36>; bindings = <&kp LS(COMMA)>; layers = <0 2>; };
-        combo_gt      { timeout-ms = <50>; require-prior-idle-ms = <150>; key-positions = <36 37>; bindings = <&kp LS(DOT)>;   layers = <0 2>; };
-        combo_nb_lt   { timeout-ms = <50>; require-prior-idle-ms = <150>; key-positions = <35 36>; bindings = <&kp NB_LT>;   layers = <1>; };
-        combo_nb_gt   { timeout-ms = <50>; require-prior-idle-ms = <150>; key-positions = <36 37>; bindings = <&kp NB_GT>;   layers = <1>; };
         
     };
 };
@@ -250,7 +234,7 @@ ZMK_MOD_MORPH(dllr_mr,
             display-name = "NOR-NB";
             bindings = <
             //╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮         ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮
-                &nb_oe_mr     ___          ___           ___           ___           ___           XXX XXX   ___           ___           ___           ___           &nb_sqt_mr    &kp LALT
+                &nb_oe_mr     ___           ___           ___           ___           ___           XXX XXX   ___           ___           ___           ___           &nb_sqt_mr    &kp LALT
             //├─────────────┼─────────────┼─────────────┼─────────────┬─────────────┼─────────────┤         ├─────────────┬─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
                 &nb_aa_mr     ___           ___           ___           ___           ___           XXX XXX   ___           ___           ___           ___           ___           &kp RCTRL
             //├─────────────┼─────────────┼─────────────┼─────────────┬─────────────┼─────────────┤         ├─────────────┬─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
@@ -320,11 +304,11 @@ ZMK_MOD_MORPH(dllr_mr,
             display-name = "SYMBOL";
             bindings = <
             //╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮         ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮
-                XXX           &kp AT        &kp HASH      &dllr_mr      &kp PRCNT     &kp GRAVE     XXX XXX   XXX           XXX           XXX           XXX           XXX           XXX   
+                XXX           &kp AT        &kp HASH      &dllr_mr      &kp PRCNT     &kp GRAVE     XXX XXX   XXX           &kp LPAR      &kp RPAR      &kp LBKT      &kp RBKT      XXX   
             //├─────────────┼─────────────┼─────────────┼─────────────┬─────────────┼─────────────┤         ├─────────────┬─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
                 XXX           &kp AMPS      &kp FSLH      &kp MINUS     &kp EQUAL     &kp ASTRK     XXX XXX   XXX           &kp RSHFT     &kp RCTRL     &kp RALT      &kp RGUI      XXX   
             //├─────────────┼─────────────┼─────────────┼─────────────┬─────────────┼─────────────┤         ├─────────────┬─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
-                XXX           &kp PIPE      &kp BSLH      &kp UNDER     &kp PLUS      &kp CARET               XXX           XXX           XXX           XXX           XXX           XXX   
+                XXX           &kp PIPE      &kp BSLH      &kp UNDER     &kp PLUS      &kp CARET               XXX           &kp LT        &kp GT        &kp LBRC      &kp RBRC      XXX   
             //╰─────────────┼─────────────┴─────────────┼─────────────┬─────────────┼─────────────┤         ├─────────────┬─────────────┼─────────────┼─────────────┴───────────────────────────╯
                                                           ___           ___           ___                     ___           ___           ___   
             //                                          ╰─────────────┴─────────────┴─────────────╯         ╰─────────────┴─────────────┴─────────────╯
@@ -335,11 +319,11 @@ ZMK_MOD_MORPH(dllr_mr,
             display-name = "SYMBOL";
             bindings = <
             //╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮         ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮
-                ___           &kp NB_AT     &kp NB_HASH   &nb_dllr_mr   &kp NB_PRCNT  &nb_grave     XXX XXX   ___           ___           ___           ___           ___           ___
+                ___           &kp NB_AT     &kp NB_HASH   &nb_dllr_mr   &kp NB_PRCNT  &nb_grave     XXX XXX   ___           &kp NB_LPAR   &kp NB_RPAR   &kp NB_LBKT   &kp NB_RBKT   ___
             //├─────────────┼─────────────┼─────────────┼─────────────┬─────────────┼─────────────┤         ├─────────────┬─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
                 ___           &kp NB_AMPS   &kp NB_FSLH   &kp NB_MINUS  &kp NB_EQUAL  &kp NB_ASTRK  XXX XXX   ___           &kp RSHFT     &kp RCTRL     &kp RALT      &kp RGUI      ___
             //├─────────────┼─────────────┼─────────────┼─────────────┬─────────────┼─────────────┤         ├─────────────┬─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
-                ___           &kp NB_PIPE   &kp NB_BSLH   &kp NB_UNDER  &kp NB_PLUS   &nb_caret               ___           ___           ___           ___           ___           ___
+                ___           &kp NB_PIPE   &kp NB_BSLH   &kp NB_UNDER  &kp NB_PLUS   &nb_caret               ___           &kp NB_LT     &kp NB_GT     &kp NB_LBRC   &kp NB_RBRC   ___
             //╰─────────────┼─────────────┴─────────────┼─────────────┬─────────────┼─────────────┤         ├─────────────┬─────────────┼─────────────┼─────────────┴───────────────────────────╯
                                                           ___           ___           ___                     ___           ___           ___
             //                                          ╰─────────────┴─────────────┴─────────────╯         ╰─────────────┴─────────────┴─────────────╯
@@ -356,7 +340,7 @@ ZMK_MOD_MORPH(dllr_mr,
             //├─────────────┼─────────────┼─────────────┼─────────────┬─────────────┼─────────────┤         ├─────────────┬─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
                 XXX           XXX           &kp N1        &kp N2        &kp N3        XXX                     XXX           XXX           XXX           XXX           XXX           XXX   
             //╰─────────────┼─────────────┴─────────────┼─────────────┬─────────────┼─────────────┤         ├─────────────┬─────────────┼─────────────┼─────────────┴───────────────────────────╯
-                                                          ___           ___           ___                     ___           ___           ___   
+                                                          &kp TAB       ___           ___                     ___           ___           ___   
             //                                          ╰─────────────┴─────────────┴─────────────╯         ╰─────────────┴─────────────┴─────────────╯
             >;
         };
@@ -374,7 +358,7 @@ ZMK_MOD_MORPH(dllr_mr,
                 XXX           &kp LCTRL     &kp Z         &kp X         &kp C         &kp V                   XXX           &kp N1        &kp N2        &kp N3        XXX           XXX  
             //╰─────────────┼─────────────┴─────────────┼─────────────┬─────────────┼─────────────┤         ├─────────────┬─────────────┼─────────────┼─────────────┴───────────────────────────╯
             //                                            ALT           NAVIGATION    SYMBOL                  MEDIA
-                                                          &kp LALT       &kp SPACE     &tlt 4 TAB              &tlt 5 RET    XXX           XXX
+                                                          &kp LALT      &kp SPACE     &tlt 4 TAB              &tlt 5 RET    XXX           XXX
             //                                          ╰─────────────┴─────────────┴─────────────╯         ╰─────────────┴─────────────┴─────────────╯
             >;
         };
